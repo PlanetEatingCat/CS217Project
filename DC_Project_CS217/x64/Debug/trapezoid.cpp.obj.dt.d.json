@@ -1,0 +1,12 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "c:\\users\\dcurt\\onedrive\\desktop\\storage\\dc_project_cs217\\dc_project_cs217\\trapezoid.cpp",
+        "ProvidedModule": "",
+        "Includes": [
+            "c:\\users\\dcurt\\onedrive\\desktop\\storage\\dc_project_cs217\\dc_project_cs217\\trapezoid.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}
