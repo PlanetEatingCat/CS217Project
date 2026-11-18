@@ -3,10 +3,10 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "x64\\Debug\\Ellipse.obj",
+            "primary-output": "x64\\Debug\\ellipse.obj",
             "outputs": [
-                "x64\\Debug\\Ellipse.h.obj.dt.module.json",
-                "x64\\Debug\\Ellipse.h.obj.dt.d.json"
+                "x64\\Debug\\ellipse.h.obj.dt.module.json",
+                "x64\\Debug\\ellipse.h.obj.dt.d.json"
             ],
             "requires": []
         }

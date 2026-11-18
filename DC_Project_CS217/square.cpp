@@ -1,45 +1,24 @@
 #include "square.h"
 
+#include <iostream>
 
+namespace snhu {
+Square::Square() : size_(1) {}
 
-/*namespace snhu {
-	Square::Square()
-		: size_(1)
-	{
-	}
+Square::Square(float size) : size_(size) {}
 
-	Square::Square(float size)
-		: size_(size)
-	{
-	}
+void Square::Scale(float scaleFactor) { size_ *= scaleFactor; }
 
-	Square::~Square()
-	{
-	}
+void Square::Display() const {
+  std::cout << "[" << GetName2D() << "]" << std::endl;
+  std::cout << "Size: " << size_ << std::endl;
+}
 
-	void Square::Scale(float scaleFactor)
-	{
-		size_ *= scaleFactor;
-	}
+float Square::Area() const { return size_ * size_; }
 
-	void Square::Display() const
-	{
-	}
+std::string Square::GetName2D() const { return "Square"; }
 
-	float Square::Area() const
-	{
-		return 0.0f;
-	}
+float Square::GetSize() { return size_; }
 
-	std::string Square::GetName2D() const
-	{
-		return std::string();
-	}
-	float Square::GetSize()
-	{
-		return 0.0f;
-	}
-	void Square::SetSize(float size)
-	{
-	}
-}*/
+void Square::SetSize(float size) { size_ = size; }
+}  // namespace snhu

@@ -140,27 +140,37 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="circle.cpp" />
+    <ClCompile Include="Cylinder.cpp" />
     <ClCompile Include="ellipse.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="rectangle.cpp" />
+    <ClCompile Include="rectangularPyramid.cpp" />
     <ClCompile Include="sector.cpp" />
     <ClCompile Include="shape2D.cpp" />
     <ClCompile Include="Shape3D.cpp" />
+    <ClCompile Include="sphere.cpp" />
     <ClCompile Include="square.cpp" />
     <ClCompile Include="trapezoid.cpp" />
     <ClCompile Include="triangle.cpp" />
+    <ClCompile Include="triangularPyramid.cpp" />
+    <ClCompile Include="utils.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="circle.h" />
+    <ClInclude Include="Cylinder.h" />
     <ClInclude Include="ellipse.h" />
     <ClInclude Include="rectangle.h" />
+    <ClInclude Include="rectangularPyramid.h" />
     <ClInclude Include="sector.h" />
     <ClInclude Include="shape.h" />
     <ClInclude Include="shape2D.h" />
     <ClInclude Include="Shape3D.h" />
+    <ClInclude Include="sphere.h" />
     <ClInclude Include="square.h" />
     <ClInclude Include="trapezoid.h" />
     <ClInclude Include="triangle.h" />
+    <ClInclude Include="triangularPyramid.h" />
+    <ClInclude Include="utils.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
