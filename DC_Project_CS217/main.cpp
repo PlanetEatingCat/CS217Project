@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <vector>
+#include <memory>
 
 #include "circle.h"
 #include "cylinder.h"
@@ -22,6 +23,7 @@
 #include "utils.h"
 
 int main() {
+
   std::vector<snhu::Shape2D*> shapes2D;
   shapes2D.push_back(new snhu::Rectangle(10, 15));
   shapes2D.push_back(new snhu::Square(12));
@@ -101,6 +103,7 @@ int main() {
 
       case 4: {
         float scaleFactor;
+        std::cout << "\nEnter a scale factor: ";
         std::cin >> scaleFactor;
         std::cout << "Scaling..." << std::endl << std::endl;
         for (unsigned int i = 0; i < shapesMixed.size(); i++) {
