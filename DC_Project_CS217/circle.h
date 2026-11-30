@@ -7,10 +7,6 @@
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 
-// This file defines the ArrayList class, which manages a static array
-// of StudentInfo objects. It supports functionality such asinsertion, deletion,
-// and retrieval
-
 #ifndef CIRCLE_H
 #define CIRCLE_H
 
@@ -18,17 +14,22 @@
 
 namespace snhu {
 
+// Represents a circle defined by a radius
 class Circle : virtual public Shape2D {
  public:
   Circle();
   Circle(float radius);
   virtual ~Circle() override = default;
 
-  virtual void Scale(float scaleFactor) override;
-  virtual void Display() const override;
-  virtual float Area() const override;
-  virtual std::string GetName2D() const override;
+  // Implemented from Shape
+  virtual void Scale(float scaleFactor) override; // Scales the shape by scaleFactor
+  virtual void Display() const override; // Prints this shape to the console
 
+  // Implemented from Shape2D
+  virtual float Area() const override; // Returns the area of this shape
+  virtual std::string GetName2D() const override; // Returns the name of this shape
+
+  // Getters and Setters 
   float GetRadius() const;
   void SetRadius(float radius);
 

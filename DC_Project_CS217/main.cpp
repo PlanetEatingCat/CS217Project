@@ -171,6 +171,7 @@ int main() {
           std::cout << "\n";
         }
 
+        // Insertion sorting
         int sortedLeft;
         snhu::Shape2D* tempShape;
         for (int currentIndex = 1; currentIndex < shapes2D.size();
@@ -201,6 +202,7 @@ int main() {
         std::cout << "Enter and area to search for: ";
         std::cin >> areaInput;
 
+        // Binary Search 
         int low = 0;
         int high = shapes2D.size() - 1;
 

@@ -7,9 +7,7 @@
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 
-// This file defines the ArrayList class, which manages a static array
-// of StudentInfo objects. It supports functionality such asinsertion, deletion,
-// and retrieval
+// This file defines constants used throughout the project like PI
 
 #ifndef CONSTANTS_H
 #define CONSTANTS_H
