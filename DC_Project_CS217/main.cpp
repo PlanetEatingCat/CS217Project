@@ -3,8 +3,8 @@
 //
 
 #include <iostream>
-#include <vector>
 #include <memory>
+#include <vector>
 
 #include "circle.h"
 #include "cylinder.h"
@@ -23,7 +23,6 @@
 #include "utils.h"
 
 int main() {
-
   std::vector<snhu::Shape2D*> shapes2D;
   shapes2D.push_back(new snhu::Rectangle(10, 15));
   shapes2D.push_back(new snhu::Square(12));
@@ -67,13 +66,14 @@ int main() {
     std::cout << "6. Get largest/smallest 3D shapes\n";
     std::cout << "7. Sort and Search\n";
 
-    std::cout << "\nWhats your choice?: ";
+    choice = snhu::utils::GetValidInteger("\nWhats your choice?: ");
 
-    std::cin >> choice;
+    bool quit = false;
 
     switch (choice) {
       case 0:
-        return 0;
+        quit = true;
+        break;
       case 1: {
         for (int i = 0; i < shapes2D.size(); i++) {
           shapes2D[i]->Display();
@@ -102,9 +102,9 @@ int main() {
       }
 
       case 4: {
-        float scaleFactor;
-        std::cout << "\nEnter a scale factor: ";
-        std::cin >> scaleFactor;
+        float scaleFactor = snhu::utils::GetValidNonZeroFloat(
+            "\nEnter a scale factor that is not zero: ");
+
         std::cout << "Scaling..." << std::endl << std::endl;
         for (unsigned int i = 0; i < shapesMixed.size(); i++) {
           shapesMixed[i]->Scale(scaleFactor);
@@ -171,21 +171,10 @@ int main() {
           std::cout << "\n";
         }
 
-        // Insertion sorting
-        int sortedLeft;
-        snhu::Shape2D* tempShape;
-        for (int currentIndex = 1; currentIndex < shapes2D.size();
-             currentIndex++) {
-          tempShape = shapes2D[currentIndex];
-          sortedLeft = currentIndex - 1;
-
-          while (sortedLeft >= 0 && (*shapes2D[sortedLeft] > *tempShape)) {
-            shapes2D[sortedLeft + 1] = shapes2D[sortedLeft];
-            sortedLeft--;
-          }
-
-          shapes2D[sortedLeft + 1] = tempShape;
-        }
+        // ------------------------------------------------------------------------------
+        // Insertion Sort
+        // ------------------------------------------------------------------------------
+        snhu::utils::InsertionSort(shapes2D);
 
         std::cout << "--------------------------------------------\n";
         std::cout << "After Sort: \n";
@@ -197,25 +186,13 @@ int main() {
           std::cout << "\n";
         }
 
-        float areaInput;
-        std::cout << "\n";
-        std::cout << "Enter and area to search for: ";
-        std::cin >> areaInput;
+        // ------------------------------------------------------------------------------
+        // Binary Search
+        // ------------------------------------------------------------------------------
+        float areaInput =
+            snhu::utils::GetValidFloat("\nEnter and area to search for: ");
 
-        // Binary Search 
-        int low = 0;
-        int high = shapes2D.size() - 1;
-
-        int foundIndex = -1;
-
-        while (low <= high) {
-          int mid = low + (high - low) / 2;
-          if (shapes2D[mid]->Area() == areaInput) foundIndex = mid;
-          if (shapes2D[mid]->Area() < areaInput)
-            low = mid + 1;
-          else
-            high = mid - 1;
-        }
+        int foundIndex = snhu::utils::BinarySearch(shapes2D, areaInput);
 
         std::cout << "--------------------------------------------\n";
         std::cout << "Result Of Search: \n";
@@ -232,7 +209,32 @@ int main() {
         break;
       }
       default:
-        std::cout << std::endl << std::endl;
+        std::cout << std::endl << "Not a valid choice, try agian." << std::endl;
+    }
+
+    // Break the program if the user inputed zero earlier
+    if (quit)
+    {
+      break;
     }
   }
+
+  for (int i = 0; i < shapes2D.size(); i++) {
+    delete shapes2D[i];
+    shapes2D[i] = nullptr;
+  }
+
+  for (int i = 0; i < shapes3D.size(); i++) {
+    delete shapes3D[i];
+    shapes3D[i] = nullptr;
+  }
+
+  for (int i = 0; i < shapesMixed.size(); i++) {
+    delete shapesMixed[i];
+    shapesMixed[i] = nullptr;
+  }
+
+  shapes2D.clear();
+  shapes3D.clear();
+  shapesMixed.clear();
 }

@@ -13,7 +13,9 @@
 #ifndef UTILS_H
 #define UTILS_H
 
+#include "shape2D.h"
 #include <string>
+#include <vector>
 
 namespace snhu {
 namespace utils {
@@ -22,6 +24,11 @@ float ToDegrees(float radians);
 float ToRadians(float degrees);
 // Ensures that the value the user enters is a valid integer
 int GetValidInteger(const std::string& prompt = "Enter an integer: ");
+float GetValidFloat(const std::string& prompt = "Enter an float: ");
+float GetValidNonZeroFloat(const std::string& prompt = "Enter a nonzero float: ");
+
+void InsertionSort(std::vector<Shape2D*>& shapes2D);
+int BinarySearch(const std::vector<Shape2D*>& shapes2D, float x);
 
 }  // namespace utils
 }  // namespace snhu

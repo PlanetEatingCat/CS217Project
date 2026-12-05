@@ -8,9 +8,16 @@ TriangularPyramid::TriangularPyramid() : height_(1.0f), Triangle(1.0f, 1.0f) {}
 
 TriangularPyramid::TriangularPyramid(float height, float baseWidth,
                                      float baseHeight)
-    : height_(height), Triangle(baseWidth, baseHeight) {}
+    : height_(height), Triangle(baseWidth, baseHeight) 
+{
+  if (height < FLT_EPSILON || baseWidth < FLT_EPSILON || baseHeight < FLT_EPSILON) {
+    throw new std::invalid_argument("Height, base width and height cannot be zero!");
+  } 
+}
 
 void TriangularPyramid::Scale(float scaleFactor) {
+  
+
   height_ *= scaleFactor;
   Triangle::Scale(scaleFactor);
 }
