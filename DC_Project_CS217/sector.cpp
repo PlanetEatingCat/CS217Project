@@ -2,7 +2,6 @@
 
 #include <iostream>
 
-#include "constants.h"
 #include "utils.h"
 
 namespace snhu {

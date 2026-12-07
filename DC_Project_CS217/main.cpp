@@ -1,9 +1,4 @@
-// DC_Project_CS217.cpp : This file contains the 'main' function. Program
-// execution begins and ends there.
-//
-
 #include <iostream>
-#include <memory>
 #include <vector>
 
 #include "circle.h"
@@ -23,10 +18,11 @@
 #include "utils.h"
 
 int main() {
+  // Create test shapes
   std::vector<snhu::Shape2D*> shapes2D;
   shapes2D.push_back(new snhu::Rectangle(10, 15));
   shapes2D.push_back(new snhu::Square(12));
-  shapes2D.push_back(new snhu::Triangle(5, 77));
+  shapes2D.push_back(new snhu::Triangle(6, 3));
   shapes2D.push_back(new snhu::Circle(9));
   shapes2D.push_back(new snhu::Ellipse(5, 7));
   shapes2D.push_back(new snhu::Trapezoid(4, 6, 3));
@@ -46,11 +42,12 @@ int main() {
   shapesMixed.push_back(new snhu::Circle(9));
   shapesMixed.push_back(new snhu::Sphere(15));
   shapesMixed.push_back(new snhu::Ellipse(5, 7));
-  shapesMixed.push_back(new snhu::Triangle(5, 77));
+  shapesMixed.push_back(new snhu::Triangle(6, 3));
   shapesMixed.push_back(new snhu::RectangularPyramid(5, 8, 7));
   shapesMixed.push_back(new snhu::Trapezoid(4, 6, 3));
   shapesMixed.push_back(new snhu::TriangularPyramid(6, 5, 4));
 
+  // Test menu
   unsigned short choice = 0;
 
   while (true) {
@@ -66,14 +63,18 @@ int main() {
     std::cout << "6. Get largest/smallest 3D shapes\n";
     std::cout << "7. Sort and Search\n";
 
+    // Request the users choice from the menu
     choice = snhu::utils::GetValidInteger("\nWhats your choice?: ");
 
     bool quit = false;
 
     switch (choice) {
-      case 0:
+      // CHOICE 0: Quit the application
+      case 0: {
         quit = true;
         break;
+      }
+      // CHOICE 1: Loop through and print out the 2D shapes
       case 1: {
         for (int i = 0; i < shapes2D.size(); i++) {
           shapes2D[i]->Display();
@@ -83,6 +84,7 @@ int main() {
 
         break;
       }
+      // CHOICE 2: Loop through and print out the 3D shapes
       case 2: {
         for (int i = 0; i < shapes3D.size(); i++) {
           shapes3D[i]->Display();
@@ -92,6 +94,7 @@ int main() {
 
         break;
       }
+      // CHOICE 3: Loop through and print out a mix of 2D and 3D shapes
       case 3: {
         for (int i = 0; i < shapesMixed.size(); i++) {
           shapesMixed[i]->Display();
@@ -100,7 +103,8 @@ int main() {
 
         break;
       }
-
+      // CHOICE 4: Loop through and scale a mix of 2D and 3D shapes
+      // by a scale factor taken from the user as input.
       case 4: {
         float scaleFactor = snhu::utils::GetValidNonZeroFloat(
             "\nEnter a scale factor that is not zero: ");
@@ -114,52 +118,61 @@ int main() {
 
         break;
       }
+      // CHOICE 5: Loop through and search for the smallest and largest 2D 
+      // shape
       case 5: {
         snhu::Shape2D* smallestShape = shapes2D[0];
+        snhu::Shape2D* largestShape = shapes2D[0];
+
         for (int i = 1; i < shapes2D.size(); i++) {
           if (*shapes2D[i] < *smallestShape) {
             smallestShape = shapes2D[i];
           }
-        }
 
-        snhu::Shape2D* largestShape = shapes2D[0];
-        for (int i = 1; i < shapes2D.size(); i++) {
           if (*shapes2D[i] > *largestShape) {
             largestShape = shapes2D[i];
           }
         }
 
+        std::cout << "\nSmallest 2D shape:\n\n";
+
         smallestShape->Display();
         smallestShape->ShowArea();
+
+        std::cout << "\nLargest 2D shape:\n\n";
 
         largestShape->Display();
         largestShape->ShowArea();
 
         break;
       }
+      // CHOICE 6: Loop through and search for the smallest and largest 3D
+      // shape
       case 6: {
         snhu::Shape3D* smallestShape = shapes3D[0];
+        snhu::Shape3D* largestShape = shapes3D[0];
         for (int i = 1; i < shapes3D.size(); i++) {
           if (shapes3D[i] < smallestShape) {
             smallestShape = shapes3D[i];
           }
-        }
 
-        snhu::Shape3D* largestShape = shapes3D[0];
-        for (int i = 1; i < shapes3D.size(); i++) {
           if (shapes3D[i] > largestShape) {
             largestShape = shapes3D[i];
           }
         }
 
+        std::cout << "\nSmallest 3D shape:\n\n";
         smallestShape->Display();
         smallestShape->ShowVolume();
 
+
+        std::cout << "\nLargest 3D shape:\n\n";
         largestShape->Display();
         largestShape->ShowVolume();
 
         break;
       }
+      // CHOICE 7: Insertion Sorting and Binary Search
       case 7: {
         std::cout << "--------------------------------------------\n";
         std::cout << "Before Sort: \n";
@@ -190,7 +203,7 @@ int main() {
         // Binary Search
         // ------------------------------------------------------------------------------
         float areaInput =
-            snhu::utils::GetValidFloat("\nEnter and area to search for: ");
+            snhu::utils::GetValidFloat("\nEnter an area to search for: ");
 
         int foundIndex = snhu::utils::BinarySearch(shapes2D, areaInput);
 
@@ -204,21 +217,23 @@ int main() {
         } else {
           std::cout << "[Not found!!] \n";
         }
+
         std::cout << "\n";
 
         break;
       }
+      // DEFAULT: Inform the user of their mistake
       default:
         std::cout << std::endl << "Not a valid choice, try agian." << std::endl;
     }
 
-    // Break the program if the user inputed zero earlier
-    if (quit)
-    {
+    // Break the program if the user inputed zero (Quit) earlier
+    if (quit) {
       break;
     }
   }
 
+  // Cleanup
   for (int i = 0; i < shapes2D.size(); i++) {
     delete shapes2D[i];
     shapes2D[i] = nullptr;

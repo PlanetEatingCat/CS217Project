@@ -13,5 +13,6 @@
 #define CONSTANTS_H
 
 const float PI = 3.14159f;
+const float EPSILON = 0.00001f;
 
 #endif  // CONSTANTS_H
